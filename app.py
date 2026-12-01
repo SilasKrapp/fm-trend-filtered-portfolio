@@ -119,8 +119,8 @@ with left:
         fig.add_trace(go.Scatter(x=cum.index, y=cum[n], name=s.SHORT[n],
                                  line=dict(color=COLORS[n], width=2.4 if n == s.STRAT else 1.5),
                                  hovertemplate="%{x|%b %Y}: %{y:.2f}"))
-    fig.update_layout(title=f"Growth of $1 after {cost_bps} bp costs (month-end, all start at 1)",
-                      yaxis_title="Value of $1", height=420, margin=dict(l=10, r=10, t=50, b=10),
+    st.markdown(f"**Growth of \\$1 after {cost_bps} bp costs** (month-end values, all start at 1)")
+    fig.update_layout(yaxis_title="Value of $1", height=420, margin=dict(l=10, r=10, t=30, b=10),
                       legend=dict(orientation="h", y=-0.12))
     st.plotly_chart(fig, width="stretch")
 with right:
@@ -130,8 +130,8 @@ with right:
         fig.add_trace(go.Scatter(x=dd.index, y=dd, name=s.SHORT[n],
                                  line=dict(color=COLORS[n], width=1.8 if n == s.STRAT else 1.1),
                                  hovertemplate="%{x|%d %b %Y}: %{y:.1f}%"))
-    fig.update_layout(title="Drawdown from previous peak (%, daily values)",
-                      yaxis_title="Drawdown (%)", height=420, margin=dict(l=10, r=10, t=50, b=10),
+    st.markdown("**Drawdown from previous peak** (%, daily values)")
+    fig.update_layout(yaxis_title="Drawdown (%)", height=420, margin=dict(l=10, r=10, t=30, b=10),
                       legend=dict(orientation="h", y=-0.12))
     st.plotly_chart(fig, width="stretch")
 
