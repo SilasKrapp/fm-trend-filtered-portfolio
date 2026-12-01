@@ -147,14 +147,14 @@ rows = [
     ("Growth of $1", [f"{perf.loc['Growth of $1', c]:.2f}" for c in cols]),
     ("Maximum drawdown (daily values)", [f"{perf.loc['Maximum drawdown', c]:.2%}" for c in cols]),
     ("Longest time below previous peak (months)", [f"{perf.loc['Longest drawdown (months)', c]:.0f}" for c in cols]),
-    ("Strategy measured against the benchmark in each column", ["", "", ""]),
-    ("Alpha, annualised (t-statistic)", ["",
+    ("Strategy measured against the benchmark in each column (not applicable to the strategy itself)", ["", "", ""]),
+    ("Alpha, annualised (t-statistic)", ["–",
         f"{rel.loc['Alpha (annualised)', r1]:.2%} ({rel.loc['Alpha t-stat', r1]:.2f})",
         f"{rel.loc['Alpha (annualised)', r2]:.2%} ({rel.loc['Alpha t-stat', r2]:.2f})"]),
-    ("Beta, not annualised", ["", f"{rel.loc['Beta (not annualised)', r1]:.2f}", f"{rel.loc['Beta (not annualised)', r2]:.2f}"]),
-    ("Active return, annualised", ["", f"{rel.loc['Active return (annualised)', r1]:.2%}", f"{rel.loc['Active return (annualised)', r2]:.2%}"]),
-    ("Tracking error, annualised", ["", f"{rel.loc['Tracking error (annualised)', r1]:.2%}", f"{rel.loc['Tracking error (annualised)', r2]:.2%}"]),
-    ("Information ratio", ["", f"{rel.loc['Information ratio', r1]:.2f}", f"{rel.loc['Information ratio', r2]:.2f}"]),
+    ("Beta, not annualised", ["–", f"{rel.loc['Beta (not annualised)', r1]:.2f}", f"{rel.loc['Beta (not annualised)', r2]:.2f}"]),
+    ("Active return, annualised", ["–", f"{rel.loc['Active return (annualised)', r1]:.2%}", f"{rel.loc['Active return (annualised)', r2]:.2%}"]),
+    ("Tracking error, annualised", ["–", f"{rel.loc['Tracking error (annualised)', r1]:.2%}", f"{rel.loc['Tracking error (annualised)', r2]:.2%}"]),
+    ("Information ratio", ["–", f"{rel.loc['Information ratio', r1]:.2f}", f"{rel.loc['Information ratio', r2]:.2f}"]),
 ]
 table = pd.DataFrame([v for _, v in rows], index=[k for k, _ in rows], columns=hdr)
 st.subheader(f"Performance after {cost_bps} bp trading costs, {R.index[0]:%B %Y} to {R.index[-1]:%B %Y}")
